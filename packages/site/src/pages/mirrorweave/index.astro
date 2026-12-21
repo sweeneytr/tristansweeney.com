@@ -304,14 +304,12 @@ const oracleChunks = (text: string) =>
     function resetTilt() {
       for (const p of ["--rx", "--ry", "--gx", "--gy", "--glare"]) flip.style.removeProperty(p);
     }
-    // The whole hero is the active area: tilt/glare follow the pointer relative to the card's centre.
-    // Tilt reaches its maximum 1.5 card-widths/heights away; the glare may sit off the card's edge.
-    const TILT_REACH = 1.5;
+    // The whole hero is the active area: tilt/glare follow the pointer relative to the centre of the
+    // screen (not the card). Tilt is at its maximum at the screen edges; the glare may sit off the card's edge.
     hero.addEventListener("pointermove", (e) => {
       if (!fine) return;
-      const c = card.getBoundingClientRect();
-      const nx = (e.clientX - (c.left + c.width / 2)) / (c.width * TILT_REACH);
-      const ny = (e.clientY - (c.top + c.height / 2)) / (c.height * TILT_REACH);
+      const nx = (e.clientX - innerWidth / 2) / (innerWidth / 2);
+      const ny = (e.clientY - innerHeight / 2) / (innerHeight / 2);
       const x = Math.min(1, Math.max(-1, nx)), y = Math.min(1, Math.max(-1, ny));
       flip.style.setProperty("--rx", `${(-y * 8).toFixed(2)}deg`);
       flip.style.setProperty("--ry", `${(x * 9).toFixed(2)}deg`);
@@ -612,8 +610,8 @@ const oracleChunks = (text: string) =>
     /* "click" with a mouse, "tap" on touch screens (pure CSS, so no flash) */
     .hint .mouse { display: none; }
     @media (hover: hover) and (pointer: fine) { .hint .touch { display: none; } .hint .mouse { display: inline; } }
-    /* tilted to match the card (-3deg); the card's bottom-centre swings ~.7rem right of its un-rotated position, so shift to follow it */
-    .hint { display: block; position: relative; z-index: 3; margin-top: .45rem; transform: translateX(.7rem) rotate(-3deg); font: 700 .82rem "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: #ffd36b; text-shadow: 0 0 .3rem rgba(255, 190, 70, .9); }
+    /* level and centred on the same line as the progress bar below it */
+    .hint { display: block; position: relative; z-index: 3; margin-top: .45rem; text-align: center; font: 700 .82rem "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: #ffd36b; text-shadow: 0 0 .3rem rgba(255, 190, 70, .9); }
 
     /* ---------- splash effects ---------- */
     /* foil sheen: a coloured band sweeps across both faces every few seconds. The band is a 3x-wide gradient
